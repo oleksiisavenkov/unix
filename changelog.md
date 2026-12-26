@@ -1,5 +1,9 @@
 # Changelog for [`unix` package](http://hackage.haskell.org/package/unix)
 
+## Unreleased
+
+  * Fix inverted meaning of `NoFlushOnInterrupt`: `withMode` now sets `NOFLSH`, `withoutMode` clears it and `terminalMode` returns whether it is set
+
 ## 2.8.8.0 *May 2025*
 
   * fix `dirEntType` always returning `UnknownType` wrt [#347](https://github.com/haskell/unix/issues/347) by @sjshuck

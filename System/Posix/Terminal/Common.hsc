@@ -311,7 +311,7 @@ withoutMode termios EchoLF = clearLocalFlag (#const ECHONL) termios
 withoutMode termios ProcessInput = clearLocalFlag (#const ICANON) termios
 withoutMode termios ExtendedFunctions = clearLocalFlag (#const IEXTEN) termios
 withoutMode termios KeyboardInterrupts = clearLocalFlag (#const ISIG) termios
-withoutMode termios NoFlushOnInterrupt = setLocalFlag (#const NOFLSH) termios
+withoutMode termios NoFlushOnInterrupt = clearLocalFlag (#const NOFLSH) termios
 withoutMode termios BackgroundWriteInterrupt = clearLocalFlag (#const TOSTOP) termios
 
 withMode :: TerminalAttributes -> TerminalMode -> TerminalAttributes
@@ -351,7 +351,7 @@ withMode termios EchoLF = setLocalFlag (#const ECHONL) termios
 withMode termios ProcessInput = setLocalFlag (#const ICANON) termios
 withMode termios ExtendedFunctions = setLocalFlag (#const IEXTEN) termios
 withMode termios KeyboardInterrupts = setLocalFlag (#const ISIG) termios
-withMode termios NoFlushOnInterrupt = clearLocalFlag (#const NOFLSH) termios
+withMode termios NoFlushOnInterrupt = setLocalFlag (#const NOFLSH) termios
 withMode termios BackgroundWriteInterrupt = setLocalFlag (#const TOSTOP) termios
 
 terminalMode :: TerminalMode -> TerminalAttributes -> Bool
@@ -391,7 +391,7 @@ terminalMode EchoLF = testLocalFlag (#const ECHONL)
 terminalMode ProcessInput = testLocalFlag (#const ICANON)
 terminalMode ExtendedFunctions = testLocalFlag (#const IEXTEN)
 terminalMode KeyboardInterrupts = testLocalFlag (#const ISIG)
-terminalMode NoFlushOnInterrupt = not . testLocalFlag (#const NOFLSH)
+terminalMode NoFlushOnInterrupt = testLocalFlag (#const NOFLSH)
 terminalMode BackgroundWriteInterrupt = testLocalFlag (#const TOSTOP)
 
 bitsPerByte :: TerminalAttributes -> Int
